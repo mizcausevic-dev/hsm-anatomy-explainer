@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inside a Hardware Security Module: 34-second anatomy explainer</title>
+    <meta name="description" content="A frame-indexed motion explainer of a hardware security module (HSM): key generation, request authorization, internal signing, verification, and audit, with a non-exportable key policy. Conceptual schematic based on the NIST HSM definition." />
+    <link rel="canonical" href="https://mizcausevic-dev.github.io/hsm-anatomy-explainer/" />
+    <meta name="theme-color" content="#0B1019" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Inside a Hardware Security Module: anatomy explainer" />
+    <meta property="og:description" content="How an HSM generates a key, authorizes a request, signs internally, and leaves an audit trail without the private key crossing the boundary." />
+    <meta property="og:url" content="https://mizcausevic-dev.github.io/hsm-anatomy-explainer/" />
+    <meta property="og:image" content="https://mizcausevic-dev.github.io/hsm-anatomy-explainer/og-Cursor.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='3' fill='%23344257' stroke='%2300E5FF' stroke-width='2'/%3E%3Ccircle cx='12' cy='16' r='3' fill='none' stroke='%23E8EEF7' stroke-width='2'/%3E%3Cpath d='M15 16h9' stroke='%23E8EEF7' stroke-width='2'/%3E%3C/svg%3E" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "Inside a Hardware Security Module: anatomy explainer",
+        "description": "Conceptual, frame-indexed motion explainer of hardware security module key generation, authorization, signing, verification, and audit.",
+        "learningResourceType": "Animation",
+        "timeRequired": "PT34S",
+        "inLanguage": "en",
+        "about": { "@type": "Thing", "name": "Hardware security module" },
+        "citation": "https://csrc.nist.gov/glossary/term/hardware_security_module_hsm",
+        "publisher": { "@type": "Organization", "name": "Kinetic Gain LLC", "url": "https://kineticgain.com" }
+      }
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Cybersecurity · Anatomy explainer · 34 s · 30 fps · 1,020 frames</p>
+        <h1>Inside a hardware security module</h1>
+        <p class="lede">
+          Follow one private key from generation to signature to audit. The key is configured as
+          non-exportable, and the boundary ledger counts every item that crosses the cryptographic boundary.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="stage-wrap" aria-label="Animated explainer">
+        <canvas id="stage" role="img" aria-label="Animated schematic of a hardware security module showing key generation, authorization, internal signing, verification, and audit."></canvas>
+      </section>
+
+      <section class="controls" aria-label="Playback controls">
+        <div class="transport">
+          <button id="prev" type="button" aria-label="Previous frame">◀︎ 1f</button>
+          <button id="play" type="button" class="primary" aria-pressed="false">Play</button>
+          <button id="next" type="button" aria-label="Next frame">1f ▶︎</button>
+          <span id="readout" class="readout" aria-live="off"></span>
+        </div>
+        <div class="scrub-wrap">
+          <input id="scrub" type="range" min="0" max="1019" step="1" value="0" aria-label="Frame scrubber" />
+          <div id="ticks" class="ticks" aria-hidden="true"></div>
+        </div>
+        <div id="chapters" class="chapters"></div>
+        <div class="export">
+          <button id="png" type="button">Save frame (PNG)</button>
+          <button id="record" type="button">Record WebM (real time)</button>
+          <span id="status" class="status" role="status"></span>
+          <span class="keys">Space play/pause · ← → step · Shift+← → 1 s</span>
+        </div>
+      </section>
+
+      <section class="notes">
+        <article>
+          <h2>What it shows</h2>
+          <ol>
+            <li><strong>Reveal boundary.</strong> The full assembly, then a three-quarter push toward the active region.</li>
+            <li><strong>Generate key.</strong> Entropy source, DRBG, processor, and protected storage in a sectional close-up.</li>
+            <li><strong>Authorize request.</strong> Inputs (cyan), the policy decision (violet), and gate actuation (gold) stay separate.</li>
+            <li><strong>Sign internally.</strong> The private key moves only between internal parts. Only the signature leaves.</li>
+            <li><strong>Verify and audit.</strong> Verification outside the HSM, a refused export, audit read-out, and the model's limits.</li>
+          </ol>
+        </article>
+        <article>
+          <h2>Mechanism reference</h2>
+          <blockquote>
+            “A physical computing device that safeguards and manages cryptographic keys and provides
+            cryptographic processing. An HSM is or contains a cryptographic module.”
+          </blockquote>
+          <p class="cite">
+            NIST CSRC Glossary, citing NIST SP 800-57 Part 2 Rev. 1.
+            <a href="https://csrc.nist.gov/glossary/term/hardware_security_module_hsm" rel="noopener" target="_blank">Read the definition</a>
+          </p>
+        </article>
+        <article>
+          <h2>Scope and limits</h2>
+          <ul>
+            <li>Conceptual schematic. Component layout is illustrative, not a product geometry or vendor design.</li>
+            <li>Not to scale. Time is stretched for readability; real latency depends on the implementation.</li>
+            <li>Non-exportability is shown as an explicit, selected key configuration, not as a universal HSM property.</li>
+            <li>Insets are mathematical diagrams. No graph in the piece represents measured data.</li>
+            <li>Camera moves, palette, cutaways, and timing are original illustrative choices.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Built by Kinetic Gain LLC. Code-driven Canvas 2D, deterministic per frame.</span>
+      <a href="https://github.com/mizcausevic-dev/hsm-anatomy-explainer" rel="noopener" target="_blank">Source on GitHub</a>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

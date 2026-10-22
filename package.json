@@ -1,0 +1,23 @@
+{
+  "name": "hsm-anatomy-explainer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Frame-indexed, code-driven motion explainer of a hardware security module (HSM).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "stills": "bash scripts/render-stills.sh",
+    "deploy": "bash scripts/deploy-gh-pages.sh"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0"
+  }
+}
