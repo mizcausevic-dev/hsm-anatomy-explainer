@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardware Security Module (HSM) Anatomy: Code-Driven 1,020-Frame Cryptographic Boundary Explainer</title>
+    <meta name="description" content="Interactive 34-second (1,020 frames at 30 fps) code-driven anatomy explainer of a Hardware Security Module (HSM). Explore physical tamper boundaries, internal entropy key generation, policy authorization, non-exportable signing, and audit verification grounded in NIST CSRC definitions." />
+    <meta property="og:title" content="Inside the Cryptographic Boundary: A 1,020-Frame Anatomy of a Hardware Security Module (HSM)" />
+    <meta property="og:description" content="Why private keys never leave the silicon enclosure. A deterministic 30 fps anatomy-style motion explainer and architectural breakdown grounded in NIST CSRC definitions." />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="./assets/hsm-anatomy-hero.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400..700;1,400..700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "headline": "Inside the Cryptographic Boundary: A 1,020-Frame Anatomy of a Hardware Security Module (HSM)",
+            "description": "Code-driven, anatomy-style motion explainer and architectural treatise on Hardware Security Modules (HSM), covering physical boundaries, on-board key generation, policy authorization, internal signing, and audit verification.",
+            "image": "./assets/hsm-anatomy-hero.jpg",
+            "datePublished": "2026-10-22",
+            "dateModified": "2026-10-22",
+            "author": {
+              "@type": "Organization",
+              "name": "Kinetic Gain LLC",
+              "url": "https://kineticgain.com"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Kinetic Gain LLC",
+              "url": "https://kineticgain.com"
+            },
+            "about": {
+              "@type": "Thing",
+              "name": "Hardware Security Module (HSM)",
+              "sameAs": "https://csrc.nist.gov/glossary/term/hardware_security_module_hsm"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is a Hardware Security Module (HSM) according to NIST?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "According to the NIST Computer Security Resource Center (CSRC), a Hardware Security Module (HSM) is a physical computing device that safeguards and manages digital keys, performs encryption and decryption functions for digital signatures, strong authentication, and other cryptographic functions."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What does non-exportability mean in an HSM?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Non-exportability is an explicit selected configuration attribute (such as CKA_EXTRACTABLE=FALSE and CKA_SENSITIVE=TRUE in PKCS#11) bound to a private key at generation time. When active, the HSM hardware bus blocks any API command attempting to read or export the raw private key bytes outside the physical cryptographic boundary."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does an HSM sign data without exposing the private key?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Instead of moving the private key into host application memory, the host sends an authenticated digest and key handle into the HSM over its host interface. The HSM verifies session authorization and key usage policies, routes the digest and internal private key into its isolated cryptographic execution engine, computes the mathematical signature inside the boundary, zeroes intermediate registers, and returns only the resulting signature and audit log entry."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-DkE2rXS6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-56NHX8Yg.css">
+  </head>
+  <body class="bg-[#0B1019] text-[#E2E8F0] antialiased selection:bg-[#00E5FF] selection:text-[#0B1019]">
+    <div id="root"></div>
+  </body>
+</html>
