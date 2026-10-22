@@ -7,18 +7,18 @@ Canonical / slug:         how-a-hardware-security-module-works-animated-anatomy
 Medium tags (5):          Cybersecurity, Cryptography, Information Security, Data Visualization, Software Engineering
 Primary query:            how does a hardware security module work
 Secondary queries:        what is an HSM, non-exportable private key, HSM signing flow, HSM key generation, HSM audit log
-Hero image:               article/images/hero-Cursor.png  (1920x1080)
+Hero image:               public/images/hero-Cursor.png  (1920x1080)
 Hero alt text:            Schematic of a hardware security module with a glowing cryptographic processor, protected key storage, and a boundary ledger showing zero private-key exports.
-Live explainer:           https://mizcausevic-dev.github.io/hsm-anatomy-explainer/
-Source:                   https://github.com/mizcausevic-dev/hsm-anatomy-explainer
+Live explainer:           https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/
+Source:                   https://github.com/mizcausevic-dev/hsm-anatomy-explainer/tree/cursor/hsm-canvas-explainer-ef48
 -->
 
 # How a Hardware Security Module Works: An Animated Anatomy
 
 ### Follow one private key from generation to signature to audit, and count every item that crosses the boundary.
 
-![Schematic of a hardware security module with a glowing cryptographic processor, protected key storage, and a boundary ledger showing zero private-key exports.](https://raw.githubusercontent.com/mizcausevic-dev/hsm-anatomy-explainer/main/article/images/hero-Cursor.png)
-*A frame from the 34-second explainer. It is a conceptual schematic, not a product geometry. [Watch it live](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/).*
+![Schematic of a hardware security module with a glowing cryptographic processor, protected key storage, and a boundary ledger showing zero private-key exports.](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/images/hero-Cursor.png)
+*A frame from the 34-second explainer. It is a conceptual schematic, not a product geometry. [Watch it live](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/).*
 
 ---
 
@@ -55,7 +55,7 @@ The colors are explanatory overlays, not literal emission. Nothing inside an HSM
 
 ## Chapter 1 (0 to 5 s): Reveal the boundary
 
-![Three-quarter view of the HSM enclosure with a dashed cryptographic boundary and labeled internal components.](https://raw.githubusercontent.com/mizcausevic-dev/hsm-anatomy-explainer/main/article/images/frame-0120-Cursor.png)
+![Three-quarter view of the HSM enclosure with a dashed cryptographic boundary and labeled internal components.](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/images/frame-0120-Cursor.png)
 
 The piece opens on the full assembly: three external parties on the left (a client application, a verifier, an audit reviewer) and the HSM enclosure on the right. A dashed line traces the **cryptographic boundary** around the enclosure, and the camera makes a measured three-quarter push toward the region where the key will be created.
 
@@ -63,7 +63,7 @@ Two details are there on purpose. First, the host interface is the only data pat
 
 ## Chapter 2 (5 to 10 s): Generate the key
 
-![Sectional close-up showing entropy flowing into a DRBG, the processor generating a key pair, and the private key moving to protected storage.](https://raw.githubusercontent.com/mizcausevic-dev/hsm-anatomy-explainer/main/article/images/frame-0240-Cursor.png)
+![Sectional close-up showing entropy flowing into a DRBG, the processor generating a key pair, and the private key moving to protected storage.](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/images/frame-0240-Cursor.png)
 
 The lid comes off for a sectional close-up, labeled as an illustrative cutaway, and only the components the mechanism needs stay lit:
 
@@ -77,7 +77,7 @@ The asymmetry is the point of the chapter. Both halves of the key pair are born 
 
 ## Chapter 3 (10 to 17 s): Authorize the request
 
-![Signing request and credential entering through the host interface while a policy panel shows authentication, role, and key-usage checks leading to a permit.](https://raw.githubusercontent.com/mizcausevic-dev/hsm-anatomy-explainer/main/article/images/frame-0460-Cursor.png)
+![Signing request and credential entering through the host interface while a policy panel shows authentication, role, and key-usage checks leading to a permit.](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/images/frame-0460-Cursor.png)
 
 A client application sends two cyan packets through the host interface: a **sign request** (a digest plus a key handle) and a **credential**. The ledger logs both as inbound.
 
@@ -94,7 +94,7 @@ I kept these three stages visually separate because they fail separately. An inp
 
 ## Chapter 4 (17 to 25 s): Sign internally
 
-![The cryptographic processor computing a signature with the private key inside the boundary, next to an inset showing sigma equals Sign of sk and H of m.](https://raw.githubusercontent.com/mizcausevic-dev/hsm-anatomy-explainer/main/article/images/frame-0620-Cursor.png)
+![The cryptographic processor computing a signature with the private key inside the boundary, next to an inset showing sigma equals Sign of sk and H of m.](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/images/frame-0620-Cursor.png)
 
 The private key moves from protected storage to the processor along an internal route, labeled *internal move*. Power pulses in gold, and the processor computes.
 
@@ -104,7 +104,7 @@ Then the signature (cyan, marked σ) travels out through the host interface to t
 
 ## Chapter 5 (25 to 34 s): Verify and audit
 
-![Stable system overview with the full boundary ledger, a refused export, and a limits and uncertainty panel.](https://raw.githubusercontent.com/mizcausevic-dev/hsm-anatomy-explainer/main/article/images/frame-1019-Cursor.png)
+![Stable system overview with the full boundary ledger, a refused export, and a limits and uncertainty panel.](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/images/frame-1019-Cursor.png)
 
 The camera pulls back to a stable overview and three things happen.
 
@@ -186,8 +186,8 @@ FIPS 140 sets requirements for cryptographic modules, and NIST references it for
 
 ## Watch it, scrub it, take it apart
 
-- **Live explainer:** [mizcausevic-dev.github.io/hsm-anatomy-explainer](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/). Press Space to play, use the arrow keys to step frame by frame, and press the chapter buttons to jump.
-- **Source:** [github.com/mizcausevic-dev/hsm-anatomy-explainer](https://github.com/mizcausevic-dev/hsm-anatomy-explainer)
+- **Live explainer:** [mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas](https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/). Press Space to play, use the arrow keys to step frame by frame, and press the chapter buttons to jump.
+- **Source:** [github.com/mizcausevic-dev/hsm-anatomy-explainer](https://github.com/mizcausevic-dev/hsm-anatomy-explainer/tree/cursor/hsm-canvas-explainer-ef48)
 
 If you run security architecture reviews, try the ledger test on your own signing path. Count what crosses the boundary, and check whether private-key material out is zero by configuration or only by convention.
 

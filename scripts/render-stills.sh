@@ -4,8 +4,8 @@
 set -euo pipefail
 BASE="${1:-http://127.0.0.1:47231}"
 CHROME="${CHROME:-$(command -v google-chrome || command -v chromium || command -v chromium-browser)}"
-OUT="article/images"
-mkdir -p "$OUT" public
+OUT="public/images"
+mkdir -p "$OUT"
 
 shot() {
   timeout 30 "$CHROME" --headless=new --no-sandbox --user-data-dir="$(mktemp -d)" --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
@@ -14,7 +14,6 @@ shot() {
 }
 
 shot "?hero=1" "$OUT/hero-Cursor.png"
-cp "$OUT/hero-Cursor.png" public/og-Cursor.png
 for f in 120 240 460 620 1019; do
   shot "?clean=1&frame=$f" "$OUT/frame-$(printf '%04d' "$f")-Cursor.png"
 done

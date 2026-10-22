@@ -2,9 +2,9 @@
 
 A code-driven, anatomy-style motion explainer of a **hardware security module (HSM)**. It runs 34 seconds at 30 fps, which is 1,020 frames indexed 0 to 1019. Every frame is a pure function of its index, so playback, scrubbing, PNG export, and WebM capture all render identical frames.
 
-**Live preview:** https://mizcausevic-dev.github.io/hsm-anatomy-explainer/
+**Live preview:** https://mizcausevic-dev.github.io/hsm-anatomy-explainer/canvas/
 
-![Hero](article/images/hero-Cursor.png)
+![Hero](public/images/hero-Cursor.png)
 
 ## What it shows
 
@@ -59,13 +59,13 @@ URL parameters:
 
 - **Save frame (PNG):** a lossless 1920×1080 still of the current frame.
 - **Record WebM (real time):** renders frames 0 to 1019 in order, paced at 30 fps, using `MediaRecorder`. Frame timing depends on the device, so use PNG stills when you need exact frames.
-- **`npm run stills`:** headless Chrome renders the hero and chapter stills into `article/images/` (it needs a dev or preview server running).
+- **`npm run stills`:** headless Chrome renders the hero and chapter stills into `public/images/` (it needs a dev or preview server running).
 
 ## Deploy (GitHub Pages)
 
 ```bash
 git remote add github https://github.com/mizcausevic-dev/hsm-anatomy-explainer.git
-npm run deploy     # builds and commits dist/ to the gh-pages branch
+npm run deploy     # builds and commits dist/ into gh-pages:/canvas (PAGES_DIR overrides)
 ```
 
 `vite.config.ts` uses `base: './'`, so the build works from any sub-path.
@@ -77,7 +77,7 @@ src/timeline.ts   chapters, captions, easing, frame/timecode helpers
 src/scene.ts      3D projection, components, routes, packets, labels, insets, ledger, HUD
 src/hero.ts       article hero composition
 src/main.ts       player: playback clock, scrubber, chapters, PNG/WebM export
-article/          Medium article and rendered images
+article/          Medium article (images live in public/images, served by Pages)
 ```
 
 No runtime third-party requests: fonts (Space Grotesk, JetBrains Mono) are bundled via `@fontsource`.
