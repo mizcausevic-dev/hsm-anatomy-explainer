@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+:root {
+  --stage-bg: #0B1019;
+  --stage-panel: #111927;
+  --material-neutral: #344257;
+  --material-deep: #1E293B;
+  --material-highlight: #4A5D7A;
+  --signal-cyan: #00E5FF;
+  --energy-gold: #FFD166;
+  --control-violet: #9D4EDD;
+  --text-primary: #F1F5F9;
+  --text-muted: #94A3B8;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--stage-bg);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Technical stage grid & dot overlays */
+.bg-stage-grid {
+  background-color: #0B1019;
+  background-image:
+    linear-gradient(rgba(52, 66, 87, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 66, 87, 0.22) 1px, transparent 1px),
+    radial-gradient(rgba(0, 229, 255, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 20px 20px;
+}
+
+/* Infinite Marquee Ticker (Pattern A) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 34s linear infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 120s;
+  }
+}
+
+/* Spotlight cursor follow */
+.spotlight-surface {
+  position: relative;
+  background:
+    radial-gradient(
+      600px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(0, 229, 255, 0.06),
+      transparent 45%
+    ),
+    #0E1522;
+}
+
+/* Custom Range Scrubber */
+input[type="range"].frame-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].frame-scrubber::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #1E293B;
+  border: 1px solid #344257;
+}
+
+input[type="range"].frame-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #00E5FF;
+  border: 2px solid #0B1019;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.75);
+  margin-top: -6px;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].frame-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B1019;
+}
+::-webkit-scrollbar-thumb {
+  background: #344257;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00E5FF;
+}
