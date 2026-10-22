@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-stage: #0B1019;
+  --color-material: #344257;
+  --color-signal: #00E5FF;
+  --color-energy: #FFD166;
+  --color-control: #9D4EDD;
+}
+
+body {
+  background-color: #0B1019;
+  color: #E2E8F0;
+  font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1019;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #344257;
+  border-radius: 99px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

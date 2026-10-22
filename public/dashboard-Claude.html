@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cosmic-cyber" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSM Anatomy Explainer — Architecture & Strategy Dashboard</title>
+  <style>
+    :root {
+      --bg: #0B1019;
+      --panel: #131C2B;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --border: #344257;
+      --accent: #00E5FF;
+      --energy: #FFD166;
+      --control: #9D4EDD;
+      --radius: 12px;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* 7 Themes x Light/Dark Support */
+    [data-theme="bento-grid"][data-mode="dark"] { --bg: #090D14; --panel: #141C28; --text: #F1F5F9; --muted: #94A3B8; --border: #2D3B4E; --accent: #38BDF8; --energy: #FBBF24; --control: #A855F7; --radius: 18px; }
+    [data-theme="bento-grid"][data-mode="light"] { --bg: #F1F5F9; --panel: #FFFFFF; --text: #0F172A; --muted: #475569; --border: #CBD5E1; --accent: #0284C7; --energy: #D97706; --control: #7E22CE; --radius: 18px; }
+
+    [data-theme="cosmic-cyber"][data-mode="dark"] { --bg: #0B1019; --panel: #151F30; --text: #E2E8F0; --muted: #94A3B8; --border: #344257; --accent: #00E5FF; --energy: #FFD166; --control: #9D4EDD; --radius: 10px; }
+    [data-theme="cosmic-cyber"][data-mode="light"] { --bg: #EEF2F6; --panel: #FFFFFF; --text: #0B1019; --muted: #475569; --border: #94A3B8; --accent: #0088A3; --energy: #B45309; --control: #6D28D9; --radius: 10px; }
+
+    [data-theme="swiss-architect"][data-mode="dark"] { --bg: #111111; --panel: #1C1C1C; --text: #FAFAFA; --muted: #A3A3A3; --border: #333333; --accent: #FF3B30; --energy: #FFCC00; --control: #5E5CE6; --radius: 0px; }
+    [data-theme="swiss-architect"][data-mode="light"] { --bg: #F5F5F3; --panel: #FFFFFF; --text: #111111; --muted: #555555; --border: #111111; --accent: #D70015; --energy: #B25000; --control: #3634A3; --radius: 0px; }
+
+    [data-theme="aqua-web"][data-mode="dark"] { --bg: #071626; --panel: #0E2742; --text: #E0F2FE; --muted: #7DD3FC; --border: #1E4976; --accent: #00E5FF; --energy: #FDE047; --control: #C084FC; --radius: 16px; }
+    [data-theme="aqua-web"][data-mode="light"] { --bg: #E0F2FE; --panel: #FFFFFF; --text: #0C4A6E; --muted: #0369A1; --border: #7DD3FC; --accent: #0284C7; --energy: #CA8A04; --control: #9333EA; --radius: 16px; }
+
+    [data-theme="pop-brutalist"][data-mode="dark"] { --bg: #0D0B14; --panel: #1B162A; --text: #FFFFFF; --muted: #CBD5E1; --border: #00E5FF; --accent: #00E5FF; --energy: #FFD166; --control: #FF2D55; --radius: 4px; }
+    [data-theme="pop-brutalist"][data-mode="light"] { --bg: #FFFBEB; --panel: #FFFFFF; --text: #111827; --muted: #374151; --border: #111827; --accent: #0077FF; --energy: #D97706; --control: #E11D48; --radius: 4px; }
+
+    [data-theme="steel-tactical"][data-mode="dark"] { --bg: #0B0F12; --panel: #161D24; --text: #D1D5DB; --muted: #8B949E; --border: #30363D; --accent: #58A6FF; --energy: #D29922; --control: #BC8CFF; --radius: 6px; }
+    [data-theme="steel-tactical"][data-mode="light"] { --bg: #E5E7EB; --panel: #F9FAFB; --text: #111827; --muted: #4B5563; --border: #9CA3AF; --accent: #1D4ED8; --energy: #B45309; --control: #6D28D9; --radius: 6px; }
+
+    [data-theme="parchment"][data-mode="dark"] { --bg: #1C1917; --panel: #292524; --text: #F5F5F4; --muted: #A8A29E; --border: #44403C; --accent: #38BDF8; --energy: #FBBF24; --control: #C084FC; --radius: 8px; }
+    [data-theme="parchment"][data-mode="light"] { --bg: #F5F2EB; --panel: #FFFDF9; --text: #292524; --muted: #57534E; --border: #D6D3D1; --accent: #0369A1; --energy: #B45309; --control: #7E22CE; --radius: 8px; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.55;
+    }
+    .container { max-width: 1240px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+    }
+    h1, h2, h3 { margin: 0 0 8px 0; }
+    .mono { font-family: var(--font-mono); font-size: 0.82rem; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, button, a.btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    a.btn-primary {
+      background: var(--accent);
+      color: #0B1019;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+    th { background: var(--bg); font-family: var(--font-mono); color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">KINETIC GAIN LLC · CYBERSECURITY ARCHITECTURE</span>
+        <h1 style="margin-top:8px;font-size:1.5rem;">Hardware Security Module (HSM) — 1,020-Frame Explainer &amp; Product Strategy</h1>
+        <div class="mono" style="color:var(--muted);">
+          34 Seconds · 30 FPS · Frames 0–1019 · NIST CSRC Reference Basis · Non-Exportable Key Configuration
+        </div>
+      </div>
+      <div class="controls">
+        <label class="mono" for="theme-select">Theme:</label>
+        <select id="theme-select" aria-label="Select visual theme">
+          <option value="cosmic-cyber">Cosmic Cyber</option>
+          <option value="bento-grid">Bento Grid</option>
+          <option value="swiss-architect">Swiss Architect</option>
+          <option value="aqua-web">Aqua Web 2.0</option>
+          <option value="pop-brutalist">Pop Brutalist</option>
+          <option value="steel-tactical">Steel Tactical</option>
+          <option value="parchment">Parchment</option>
+        </select>
+        <button id="mode-toggle" type="button">Mode: Dark</button>
+        <a class="btn btn-primary" href="./index.html">Launch Interactive Explainer</a>
+      </div>
+    </header>
+
+    <!-- Pre-Build KPI & Governance Contract -->
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-num">STANDING GOVERNANCE PRE-BUILD DECLARATION</div>
+      <h2 style="font-size:1.15rem;margin-top:4px;">Business Goal, Page Goal &amp; Canonical Analytics Event Mapping</h2>
+      <p style="margin:6px 0;color:var(--muted);font-size:0.92rem;">
+        <strong>Business Goal:</strong> Establish technical authority in enterprise cryptographic infrastructure and high-assurance architecture.
+        <strong>Page Goal:</strong> Demonstrate the exact causal pathway of HSM non-exportable signing across 1,020 deterministic frames without fabricating vendor specs.
+      </p>
+      <div class="mono" style="margin-top:10px;">
+        <strong>Mapped Canonical Events (`data-governance.md`):</strong>
+        <code>tool_complete</code> (full 34s timeline playback or frame inspection),
+        <code>content_engagement_click</code> (subsystem node selection, cutaway toggle, and Medium article copy),
+        <code>self_serve_cta_click</code> (SVG frame export &amp; GitHub repository inspection).
+      </div>
+    </div>
+
+    <!-- 5 Camera & Timing Phases State Machine Visualization -->
+    <h2 style="font-size:1.2rem;margin-bottom:12px;">Deterministic 5-Phase Camera &amp; Mechanism Pipeline (0–1019 Frames)</h2>
+    <div class="grid-5">
+      <div class="card">
+        <div class="card-num">FRAMES 0–149 (0–5s)</div>
+        <h3>01. Reveal Boundary</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Full assembly establish + measured 3/4 push toward active tamper-responsive perimeter (#344257 + #9D4EDD mesh).</p>
+      </div>
+      <div class="card">
+        <div class="card-num" style="color:var(--energy);">FRAMES 150–299 (5–10s)</div>
+        <h3>02. Generate Key</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Sectional close-up (~2.26x): TRNG noise diode, RCT/APT health check, DRBG seed, and Slot #04 lock (<code>CKA_EXTRACTABLE=FALSE</code>).</p>
+      </div>
+      <div class="card">
+        <div class="card-num" style="color:var(--control);">FRAMES 300–509 (10–17s)</div>
+        <h3>03. Authorize Request</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Track causal pathway: Cyan digest ingress <code>H(m)</code> vs. Violet M-of-N quorum control tokens unlocking the Policy Gate.</p>
+      </div>
+      <div class="card">
+        <div class="card-num" style="color:var(--energy);">FRAMES 510–749 (17–25s)</div>
+        <h3>04. Sign Internally</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Internal-only key bus + fresh nonce <code>k</code> compute <code>(r, s)</code> inside masked ALU; immediate <code>Zeroize(k)</code>; raw key egress blocked.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">FRAMES 750–1019 (25–34s)</div>
+        <h3>05. Verify &amp; Audit</h3>
+        <p style="font-size:0.85rem;color:var(--muted);">Pull back to 1:1 overview: external public verification, hash-chained audit commit, and visible thermal/latency/host-intent limits.</p>
+      </div>
+    </div>
+
+    <!-- 10 Required Product Strategy Dimensions -->
+    <h2 style="font-size:1.2rem;margin-bottom:12px;">10-Point Product &amp; Commercial Architecture Definition</h2>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-num">01. WHAT THE PRODUCT IS</div>
+        <h3>Code-Driven HSM Anatomy Motion Explainer</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">A deterministic 34-second (30 fps, 1,020-frame) interactive technical schematic, subsystem inspector, and publication suite explaining Hardware Security Module cryptographic boundaries and non-exportable signing.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02. WHO IT IS FOR</div>
+        <h3>Security Architects, CISOs, Staff Engineers &amp; Auditors</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Built for technical decision-makers evaluating KMS/HSM roots of trust, PKI signing pipelines, code-signing governance, and zero-trust hardware boundaries.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03. WHY IT WINS</div>
+        <h3>Causal Clarity Without Vendor Marketing Fluff</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Replaces opaque black-box diagrams with frame-accurate causal pathways, explicit color semantics (#00E5FF signal, #FFD166 actuation, #9D4EDD control), and honest operational limits.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04. HOW IT SHOULD BE STRUCTURED</div>
+        <h3>Pure Deterministic Timeline Model + SVG Orthographic Stage</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Decouples the pure TypeScript frame state calculator (<code>computeFrameState(0..1019)</code>) from the responsive SVG cutaway stage, qualitative telemetry traces, and embedded Medium publication view.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">05. HOW USERS DISCOVER IT</div>
+        <h3>SEO / GEO / AEO Technical Queries &amp; GitHub Ecosystem</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Structured around high-intent architectural queries ("HSM cryptographic boundary", "CKA_EXTRACTABLE=FALSE mechanism", "NIST HSM signing flow") with TechArticle JSON-LD and extractable comparison tables.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">06. HOW USERS ENGAGE WITH IT</div>
+        <h3>Interactive Frame Scrubbing, Cutaway Toggling &amp; Node Inspection</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Users scrub frames 0–1019, jump across the 5 camera phases, toggle <code>CKA_EXTRACTABLE</code> policy states, inspect individual subsystems, and export SVG frames for architecture decks.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">07. HOW USERS CONVERT</div>
+        <h3>Self-Serve Architecture Asset Export &amp; Advisory Intake</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Engineers export deterministic SVG schematics and cite the NIST-aligned Medium article in internal design reviews, converting into enterprise architecture and governance engagements.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">08. HOW IT MAKES MONEY</div>
+        <h3>High-Ticket Security Architecture &amp; Reusable Explainer Engine</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Drives principal-level cybersecurity advisory, key-ceremony auditing, and licensed technical explainer modules across adjacent regulated verticals (Post-Quantum KMS, Confidential Compute, Medical Device Security).</p>
+      </div>
+      <div class="card">
+        <div class="card-num">09. HOW IT SHOULD LAUNCH</div>
+        <h3>GitHub Repository + Live GitHub Pages Preview + Medium Publication</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Shipped as a verified TypeScript/Vite build to <code>mizcausevic-dev/hardware-security-module-explainer</code> with live static deployment on the <code>gh-pages</code> branch and a complete Medium article.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">10. HOW IT SHOULD IMPROVE AFTER LAUNCH</div>
+        <h3>Protocol Extensions: PKCS#11 Wrap Templates &amp; PQC Lattice Signing</h3>
+        <p style="font-size:0.9rem;color:var(--muted);">Add selectable mechanism overlays for ML-DSA (FIPS 204) post-quantum signing, M-of-N smart-card key ceremony simulation, and WebCodecs MP4 offline video rendering.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const html = document.documentElement;
+      const themeSelect = document.getElementById('theme-select');
+      const modeToggle = document.getElementById('mode-toggle');
+
+      const savedTheme = localStorage.getItem('kg_dashboard_theme') || 'cosmic-cyber';
+      const savedMode = localStorage.getItem('kg_dashboard_mode') || 'dark';
+
+      html.setAttribute('data-theme', savedTheme);
+      html.setAttribute('data-mode', savedMode);
+      themeSelect.value = savedTheme;
+      modeToggle.textContent = 'Mode: ' + (savedMode === 'dark' ? 'Dark' : 'Light');
+
+      themeSelect.addEventListener('change', function(e) {
+        const val = e.target.value;
+        html.setAttribute('data-theme', val);
+        localStorage.setItem('kg_dashboard_theme', val);
+      });
+
+      modeToggle.addEventListener('click', function() {
+        const cur = html.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-mode', cur);
+        localStorage.setItem('kg_dashboard_mode', cur);
+        modeToggle.textContent = 'Mode: ' + (cur === 'dark' ? 'Dark' : 'Light');
+      });
+    })();
+  </script>
+</body>
+</html>

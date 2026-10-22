@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Hardware Security Module (HSM) Cryptographic Boundary Hero Schematic">
+  <defs>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#344257" stroke-width="0.6" stroke-opacity="0.35"/>
+    </pattern>
+    <pattern id="mesh" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M 0 4 L 12 4 L 12 12 L 4 12 L 4 16" fill="none" stroke="#9D4EDD" stroke-width="0.9" stroke-opacity="0.3"/>
+    </pattern>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#00E5FF"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#FFD166"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#9D4EDD"/>
+    </marker>
+  </defs>
+
+  <!-- Stage Background (#0B1019) -->
+  <rect width="1200" height="630" fill="#0B1019"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Top Editorial Banner -->
+  <rect x="36" y="24" width="1128" height="64" rx="8" fill="#121B2A" stroke="#344257" stroke-width="1.5"/>
+  <text x="56" y="52" font-family="DejaVu Sans, Arial, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">
+    HARDWARE SECURITY MODULE (HSM) : ANATOMY OF NON-EXPORTABLE SIGNING
+  </text>
+  <text x="56" y="74" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11.5" fill="#00E5FF">
+    34s | 30 FPS | 1,020 FRAMES (0-1019) | BASIS: NIST CSRC HSM DEFINITION | EXPLANATORY OVERLAY SCHEMATIC
+  </text>
+
+  <!-- Left Zone: Untrusted Host -->
+  <rect x="36" y="112" width="210" height="420" rx="10" fill="#111927" stroke="#344257" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="54" y="142" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E2E8F0">
+    UNTRUSTED HOST ZONE
+  </text>
+  <text x="54" y="160" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#94A3B8">
+    OS / Hypervisor / App Memory
+  </text>
+
+  <rect x="54" y="185" width="174" height="92" rx="6" fill="#182234" stroke="#00E5FF" stroke-width="1.5"/>
+  <text x="66" y="208" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="700" fill="#00E5FF">
+    PAYLOAD DIGEST INGRESS
+  </text>
+  <text x="66" y="228" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#CBD5E1">
+    H(m) = SHA-256(msg)
+  </text>
+  <text x="66" y="246" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#94A3B8">
+    32-Byte Fixed Digest
+  </text>
+  <text x="66" y="264" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#00E5FF">
+    Handle: KEY_SLOT_04
+  </text>
+
+  <rect x="54" y="298" width="174" height="92" rx="6" fill="#182234" stroke="#9D4EDD" stroke-width="1.5"/>
+  <text x="66" y="321" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="700" fill="#9D4EDD">
+    QUORUM CREDENTIALS
+  </text>
+  <text x="66" y="341" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#CBD5E1">
+    M-of-N Operator Tokens
+  </text>
+  <text x="66" y="359" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#9D4EDD">
+    [TOKEN_A OK] [TOKEN_B OK]
+  </text>
+  <text x="66" y="377" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#94A3B8">
+    Role: SIGN_ONLY
+  </text>
+
+  <rect x="54" y="410" width="174" height="102" rx="6" fill="#141C2B" stroke="#344257" stroke-width="1"/>
+  <text x="66" y="432" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#CBD5E1">
+    Why Host RAM Fails:
+  </text>
+  <text x="66" y="452" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#94A3B8">
+    - Kernel memory dumps
+  </text>
+  <text x="66" y="469" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#94A3B8">
+    - VM snapshot cloning
+  </text>
+  <text x="66" y="492" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#00E5FF">
+    HSM keeps K_priv out of RAM.
+  </text>
+
+  <!-- Center Zone: HSM Cryptographic Boundary (#344257 Chassis + #9D4EDD Mesh) -->
+  <rect x="276" y="112" width="648" height="420" rx="14" fill="#1B2434" stroke="#344257" stroke-width="4"/>
+  <rect x="286" y="122" width="628" height="400" rx="10" fill="url(#mesh)" stroke="#9D4EDD" stroke-width="1.8" stroke-dasharray="10 4"/>
+  <rect x="300" y="152" width="600" height="356" rx="8" fill="#0E1522" stroke="#344257" stroke-width="1.5"/>
+
+  <rect x="300" y="126" width="600" height="22" rx="4" fill="#232F42"/>
+  <text x="314" y="141" font-family="DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">
+    CRYPTOGRAPHIC BOUNDARY : TAMPER-RESPONSIVE PHYSICAL &amp; LOGICAL PERIMETER
+  </text>
+
+  <!-- Subsystem 1: TRNG & Entropy -->
+  <rect x="318" y="168" width="266" height="145" rx="8" fill="#151F30" stroke="#FFD166" stroke-width="2"/>
+  <text x="332" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFD166">
+    01. PHYSICAL ENTROPY &amp; DRBG
+  </text>
+  <text x="332" y="208" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#CBD5E1">
+    Thermal Noise -&gt; Health Test -&gt; Seed
+  </text>
+  <path d="M 334 238 Q 352 214 370 238 T 406 238 T 442 238 T 478 238 T 514 238 T 550 238" fill="none" stroke="#FFD166" stroke-width="2"/>
+  <text x="332" y="268" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#00E5FF">
+    Continuous Health Check: PASS
+  </text>
+  <text x="332" y="288" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#94A3B8">
+    Key Birth Inside Boundary Only
+  </text>
+
+  <!-- Subsystem 2: Internal Key Slot #04 -->
+  <rect x="612" y="168" width="270" height="145" rx="8" fill="#151F30" stroke="#9D4EDD" stroke-width="2"/>
+  <text x="626" y="190" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">
+    02. INTERNAL KEY REGISTER (#04)
+  </text>
+  <text x="626" y="208" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#FFD166">
+    K_priv = [HARDWARE-CONFINED SCALAR]
+  </text>
+  <text x="626" y="228" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#9D4EDD">
+    CKA_SENSITIVE = TRUE
+  </text>
+  <text x="626" y="246" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#00E5FF">
+    CKA_EXTRACTABLE = FALSE (Selected)
+  </text>
+  <rect x="626" y="260" width="242" height="38" rx="4" fill="#1A1426" stroke="#9D4EDD" stroke-width="1.2"/>
+  <text x="636" y="283" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" font-weight="700" fill="#FFD166">
+    EXPORT GATE LOCKED: RAW EGRESS BLOCKED
+  </text>
+
+  <!-- Subsystem 3: Authorization & Policy Gate -->
+  <rect x="318" y="338" width="266" height="152" rx="8" fill="#151F30" stroke="#9D4EDD" stroke-width="2"/>
+  <text x="332" y="360" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#9D4EDD">
+    03. QUORUM &amp; POLICY GATE
+  </text>
+  <text x="332" y="380" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#00E5FF">
+    Input Signal: Digest H(m) + Slot #04
+  </text>
+  <text x="332" y="400" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#9D4EDD">
+    Control Overlay: M-of-N Auth Verified
+  </text>
+  <text x="332" y="420" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#CBD5E1">
+    Usage Policy: SIGN_ONLY == TRUE
+  </text>
+  <rect x="332" y="436" width="238" height="36" rx="4" fill="#0B1019" stroke="#00E5FF" stroke-width="1.2"/>
+  <text x="344" y="458" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" font-weight="700" fill="#00E5FF">
+    STATE: AUTHORIZED -&gt; ENABLE ALU
+  </text>
+
+  <!-- Subsystem 4: Cryptographic Signing ALU -->
+  <rect x="612" y="338" width="270" height="152" rx="8" fill="#151F30" stroke="#FFD166" stroke-width="2"/>
+  <text x="626" y="360" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFD166">
+    04. INTERNAL SIGNING ALU
+  </text>
+  <text x="626" y="380" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#CBD5E1">
+    r = (k*G)_x mod n (Fresh Nonce k)
+  </text>
+  <text x="626" y="398" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#CBD5E1">
+    s = k^-1 (H(m) + r*K_priv) mod n
+  </text>
+  <text x="626" y="416" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#9D4EDD">
+    Post-Op: Zeroize(k) Immediately
+  </text>
+  <rect x="626" y="436" width="242" height="36" rx="4" fill="#0B1019" stroke="#00E5FF" stroke-width="1.2"/>
+  <text x="638" y="458" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" font-weight="700" fill="#00E5FF">
+    EGRESS: Signature (r, s) ONLY
+  </text>
+
+  <!-- Causal Pathways -->
+  <line x1="584" y1="235" x2="612" y2="235" stroke="#FFD166" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+  <path d="M 228 230 L 262 230 L 262 385 L 318 385" fill="none" stroke="#00E5FF" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 228 345 L 252 345 L 252 415 L 318 415" fill="none" stroke="#9D4EDD" stroke-width="2.2" stroke-dasharray="4 2" marker-end="url(#arr-violet)"/>
+  <line x1="584" y1="415" x2="612" y2="415" stroke="#9D4EDD" stroke-width="2.5" marker-end="url(#arr-violet)"/>
+  <line x1="745" y1="313" x2="745" y2="338" stroke="#FFD166" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+  <line x1="882" y1="215" x2="954" y2="215" stroke="#00E5FF" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-cyan)"/>
+  <line x1="882" y1="454" x2="954" y2="454" stroke="#00E5FF" stroke-width="2.8" marker-end="url(#arr-cyan)"/>
+
+  <!-- Right Zone: External Verifier & Audit -->
+  <rect x="954" y="112" width="210" height="420" rx="10" fill="#111927" stroke="#00E5FF" stroke-width="2"/>
+  <text x="970" y="142" font-family="DejaVu Sans, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E2E8F0">
+    VERIFIER &amp; AUDIT
+  </text>
+  <text x="970" y="160" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#94A3B8">
+    Public Relying Party
+  </text>
+
+  <rect x="970" y="185" width="178" height="105" rx="6" fill="#182234" stroke="#00E5FF" stroke-width="1.5"/>
+  <text x="982" y="208" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="700" fill="#00E5FF">
+    05. PUBLIC VERIFICATION
+  </text>
+  <text x="982" y="228" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9.5" fill="#CBD5E1">
+    Uses K_pub + H(m) + (r, s)
+  </text>
+  <text x="982" y="248" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" font-weight="700" fill="#00E5FF">
+    Verify(r, s) == VALID [OK]
+  </text>
+  <text x="982" y="268" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9" fill="#94A3B8">
+    Zero K_priv exposure
+  </text>
+
+  <rect x="970" y="308" width="178" height="100" rx="6" fill="#182234" stroke="#9D4EDD" stroke-width="1.5"/>
+  <text x="982" y="330" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10.5" font-weight="700" fill="#9D4EDD">
+    HASH-CHAINED AUDIT
+  </text>
+  <text x="982" y="350" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9" fill="#CBD5E1">
+    Log_n = H(Log_n-1 || Evt)
+  </text>
+  <text x="982" y="368" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9" fill="#00E5FF">
+    #1043: SIGN_ECDSA [OK]
+  </text>
+  <text x="982" y="388" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9" fill="#FFD166">
+    Tamper-Evident Digest
+  </text>
+
+  <rect x="970" y="424" width="178" height="90" rx="6" fill="#191624" stroke="#FFD166" stroke-width="1.2"/>
+  <text x="982" y="444" font-family="DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#FFD166">
+    VISIBLE SYSTEM LIMITS
+  </text>
+  <text x="982" y="462" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9" fill="#CBD5E1">
+    - Bus RTT &amp; Op/s cap
+  </text>
+  <text x="982" y="478" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9" fill="#CBD5E1">
+    - Thermal dQ dissipation
+  </text>
+  <text x="982" y="494" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="9" fill="#9D4EDD">
+    - Host intent not verified
+  </text>
+
+  <!-- Bottom Color Key -->
+  <rect x="36" y="550" width="1128" height="54" rx="8" fill="#111826" stroke="#344257" stroke-width="1.5"/>
+  <rect x="56" y="569" width="14" height="14" rx="3" fill="#344257"/>
+  <text x="78" y="580" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" fill="#CBD5E1">#344257 Neutral Material</text>
+
+  <rect x="276" y="569" width="14" height="14" rx="3" fill="#00E5FF"/>
+  <text x="298" y="580" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" fill="#00E5FF">#00E5FF Signal / Transport</text>
+
+  <rect x="516" y="569" width="14" height="14" rx="3" fill="#FFD166"/>
+  <text x="538" y="580" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" fill="#FFD166">#FFD166 Energy / Actuation</text>
+
+  <rect x="756" y="569" width="14" height="14" rx="3" fill="#9D4EDD"/>
+  <text x="778" y="580" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" fill="#9D4EDD">#9D4EDD Control / State</text>
+
+  <text x="975" y="580" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="10" fill="#94A3B8">Kinetic Gain LLC | 2026</text>
+</svg>

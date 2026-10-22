@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hardware Security Module (HSM) — 34s Frame-Locked Anatomy Explainer</title>
+    <meta
+      name="description"
+      content="Code-driven 34-second (1,020 frames @ 30 fps) technical anatomy explainer of a Hardware Security Module (HSM): cryptographic boundary, entropy & key generation, policy authorization, internal signing with non-exportability enforced, and public verification/audit."
+    />
+    <meta property="og:title" content="Hardware Security Module (HSM) — 34s Frame-Locked Anatomy Explainer" />
+    <meta
+      property="og:description"
+      content="Deterministic 1,020-frame cryptographic boundary explainer based on NIST CSRC definitions. Non-exportability enforced as an explicit selected configuration."
+    />
+    <meta property="og:image" content="./hero-hsm-anatomy.png" />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./hero-hsm-anatomy.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Hardware Security Module (HSM) Anatomy: How Non-Exportable Keys Sign Without Leaving the Cryptographic Boundary",
+        "description": "A 34-second (1,020-frame at 30 fps) deterministic schematic and engineering deep dive into Hardware Security Modules, physical tamper boundaries, TRNG key generation, quorum authorization, internal signing, and immutable audit verification.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Kinetic Gain LLC",
+          "url": "https://kineticgain.com"
+        },
+        "about": {
+          "@type": "Thing",
+          "name": "Hardware Security Module",
+          "sameAs": "https://csrc.nist.gov/glossary/term/hardware_security_module_hsm"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#0B1019] text-[#E2E8F0] antialiased selection:bg-[#00E5FF] selection:text-[#0B1019]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

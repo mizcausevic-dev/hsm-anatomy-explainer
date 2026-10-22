@@ -1,0 +1,31 @@
+{
+  "name": "hardware-security-module-explainer",
+  "private": false,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Code-driven 34-second (1,020-frame at 30 fps) anatomy explainer of a Hardware Security Module (HSM): cryptographic boundary, entropy & key generation, request authorization, internal signing with non-exportability enforced, and public verification/audit.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 43123",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 43124",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "motion": "^11.15.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.6.3",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
